@@ -101,6 +101,7 @@ local RarityColors = {
 				Event = EventEmojis[ITEMDATA.Event or "Unknown"] or "?"
 
 				warn("Found item data for:", id)
+				print(imgID,itemName,rarity)
 			end
 		else
 			if id == "Emberbow" then
@@ -124,7 +125,7 @@ local RarityColors = {
 			["embeds"] = {
 				{
 					["title"] = title,
-					["description"] = action .. ": **" .. itemName .. "**\nRarity: " .. rarity .. "\nEvent: " .. Event .. Year,
+					["description"] = action .. ": **" .. itemName .. "**\nItemID: " .. rarity .. "\nEvent: " .. Event .. Year,
 					["color"] = color3ToDiscord(RarityColors[rarity] or RarityColors["Common"]),
 					["thumbnail"] = {
 						["url"] = itemImageUrl
@@ -145,4 +146,4 @@ local RarityColors = {
 		})
 	end
 
-SendMessage(webhookLink, "Emberbow", "Ancient", plr.Name, "Emberbow")
+SendMessage(webhookLink, "MintHammer", "Ancient", plr.Name, "MintHammer")
