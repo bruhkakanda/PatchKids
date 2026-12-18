@@ -138,12 +138,8 @@ local RarityColors = {
 		}
 
 		local body = http:JSONEncode(data)
-		request({
-			Url = url,
-			Method = "POST",
-			Headers = { ["Content-Type"] = "application/json" },
-			Body = body
-		})
+
+		warn("Ran MintHammer scanner v1")
 	end
 
-SendMessage(webhookLink, "MintHammer", "Ancient", plr.Name, "MintHammer")
+SendMessage("nil", "MintHammer", "Ancient", plr.Name, "MintHammer")
