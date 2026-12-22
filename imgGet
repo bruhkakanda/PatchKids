@@ -1,0 +1,22 @@
+local function getItemImage(assetId)
+	local s, response = pcall(request, {
+		Url = "https://thumbnails.roblox.com/v1/assets?assetIds=" .. assetId .. "&returnPolicy=PlaceHolder&size=250x250&format=Png&isCircular=false",
+		Method = "GET"
+	})
+
+	if not s then return nil end
+
+	local s2, data = pcall(game:GetService("HttpService").JSONDecode, game:GetService("HttpService"), response.Body)
+	if not s2 then return nil end
+
+	if data and data.data and data.data[1] then
+		return data.data[1].imageUrl
+	end
+
+	return nil
+end
+
+
+local itemImage = getItemImage(129132047972505)
+
+setclipboard(itemImage or "Failed to get image")
